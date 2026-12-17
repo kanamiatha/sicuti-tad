@@ -1,0 +1,46 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String         @id @default(cuid())
+  email     String         @unique
+  nip       String?        @unique
+  name      String
+  password  String
+  role      String
+  company   String?
+  phone     String?
+  createdAt DateTime       @default(now())
+  requests  LeaveRequest[]
+}
+
+model LeaveRequest {
+  id             String    @id @default(cuid())
+  userId         String
+  user           User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  company        String?
+  division       String?
+  leaveType      String?
+  address        String
+  phone          String
+  reason         String
+  startDate      DateTime
+  endDate        DateTime
+  days           Int
+  approvedDays   Int?
+  takenThisYear  Int       @default(0)
+  attachmentName String?
+  attachmentPath String?
+  status         String    @default("MENUNGGU_TL")
+  tlNote         String?
+  tlAt           DateTime?
+  managerNote    String?
+  managerAt      DateTime?
+  createdAt      DateTime  @default(now())
+}
